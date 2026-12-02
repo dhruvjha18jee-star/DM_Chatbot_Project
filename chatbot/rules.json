@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "domain": "University FAQ (Sample Data)",
+    "note": "All reply texts are placeholder sample data created for the Discrete Mathematics (ECS211/EAI211) project. Replace with official university details if deployed."
+  },
+  "keywords": [
+    "fee",
+    "deadline",
+    "exam",
+    "hostel",
+    "scholarship",
+    "library",
+    "timetable"
+  ],
+  "synonym_classes": {
+    "fee": ["fee", "fees", "tuition", "payment", "dues", "challan"],
+    "deadline": ["deadline", "deadlines", "due", "lastdate", "cutoff", "late"],
+    "exam": ["exam", "exams", "examination", "test", "midsem", "endsem"],
+    "hostel": ["hostel", "hostels", "dorm", "dormitory", "room", "mess"],
+    "scholarship": ["scholarship", "scholarships", "aid", "waiver", "stipend", "grant"],
+    "library": ["library", "books", "borrowing", "catalog", "journal"],
+    "timetable": ["timetable", "schedule", "timing", "timings", "slots", "calendar"]
+  },
+  "stopwords": [
+    "a", "an", "and", "any", "are", "at", "about", "be", "by", "can",
+    "do", "does", "for", "from", "get", "give", "have", "hello", "help",
+    "hi", "how", "i", "in", "info", "information", "is", "it", "know",
+    "me", "my", "of", "on", "or", "please", "show", "tell", "the",
+    "there", "to", "university", "want", "what", "when", "where", "who",
+    "will", "with", "would", "you", "your"
+  ],
+  "fallback_reply": "[sample] Sorry, I could not match a specific FAQ rule. Please mention a topic such as fees, exams, hostel, scholarship, library, or timetable.",
+  "rules": [
+    {
+      "id": "R1",
+      "name": "Fee Payment Deadline",
+      "condition": "fee AND deadline",
+      "priority": 2,
+      "topic": "fee",
+      "reply": "[sample] Fee payment deadline: see the university accounts office or student finance portal for due dates and late-fee rules."
+    },
+    {
+      "id": "R2",
+      "name": "Scholarship Fee Deadline",
+      "condition": "fee AND deadline AND scholarship",
+      "priority": 1,
+      "topic": "scholarship",
+      "reply": "[sample] Scholarship fee-deadline extension: submit your scholarship approval letter to the accounts desk before the billing cutoff."
+    },
+    {
+      "id": "R3",
+      "name": "General Tuition Fee Structure",
+      "condition": "fee AND NOT deadline",
+      "priority": 3,
+      "topic": "fee",
+      "reply": "[sample] Tuition fee structure (general query): check the admissions office brochure for semester-wise fee details."
+    },
+    {
+      "id": "R4",
+      "name": "Broad Fee Helpdesk",
+      "condition": "fee",
+      "priority": 10,
+      "topic": "fee",
+      "reply": "[sample] General finance desk: visit the university finance office for all fee-related queries."
+    },
+    {
+      "id": "R5",
+      "name": "Exam Timetable",
+      "condition": "exam AND timetable",
+      "priority": 4,
+      "topic": "exam",
+      "reply": "[sample] Examination timetable: semester exam dates, timings, and room allocations are published by the examination cell."
+    },
+    {
+      "id": "R6",
+      "name": "Academic Deadlines for Exams or Scholarships",
+      "condition": "deadline AND (exam OR scholarship)",
+      "priority": 5,
+      "topic": "deadline",
+      "reply": "[sample] Exam registration and scholarship deadlines: check the registrar's official academic calendar."
+    },
+    {
+      "id": "R7",
+      "name": "Exam Rules and Guidelines",
+      "condition": "exam AND NOT timetable",
+      "priority": 6,
+      "topic": "exam",
+      "reply": "[sample] Examination rules and grading policy: refer to the controller of examinations handbook for guidelines."
+    },
+    {
+      "id": "R8",
+      "name": "Broad Exam Helpdesk",
+      "condition": "exam",
+      "priority": 11,
+      "topic": "exam",
+      "reply": "[sample] General examination helpdesk: contact the exam cell for admit cards and evaluation queries."
+    },
+    {
+      "id": "R9",
+      "name": "Hostel Rooms and Mess",
+      "condition": "hostel AND NOT fee",
+      "priority": 7,
+      "topic": "hostel",
+      "reply": "[sample] Hostel allotment, rooms, and mess facilities: contact the chief warden's office for room guidelines."
+    },
+    {
+      "id": "R10",
+      "name": "Scholarship Eligibility",
+      "condition": "scholarship AND NOT deadline",
+      "priority": 8,
+      "topic": "scholarship",
+      "reply": "[sample] Scholarships and financial aid: check merit and need-based schemes on the student welfare portal."
+    },
+    {
+      "id": "R11",
+      "name": "Library Hours and Exam Access",
+      "condition": "library AND (timetable OR exam)",
+      "priority": 9,
+      "topic": "library",
+      "reply": "[sample] Library timings and exam reading room: check the central library portal for extended exam-week hours."
+    },
+    {
+      "id": "R12",
+      "name": "Fee Deadline Duplicate (De Morgan Form)",
+      "condition": "NOT (NOT fee OR NOT deadline)",
+      "priority": 12,
+      "topic": "fee",
+      "reply": "[sample] Fee deadline reminder (redundant De Morgan copy of R1): verify billing cutoffs with the accounts office."
+    }
+  ],
+  "conversation_graph": {
+    "nodes": {
+      "fee": "What is the tuition fee structure?",
+      "deadline": "When is the fee payment deadline?",
+      "exam": "What are the examination rules?",
+      "hostel": "How do hostel rooms and mess work?",
+      "scholarship": "What scholarships are available?",
+      "library": "What are the library timings?",
+      "timetable": "When is the exam timetable released?"
+    },
+    "edges": [
+      ["fee", "deadline"],
+      ["fee", "scholarship"],
+      ["fee", "hostel"],
+      ["deadline", "exam"],
+      ["deadline", "scholarship"],
+      ["exam", "timetable"],
+      ["exam", "library"],
+      ["hostel", "timetable"],
+      ["library", "timetable"]
+    ]
+  }
+}

@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discrete Mathematics Rule-Based FAQ Chatbot</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Curated Royal Metallic Gold • Warm Light Vanilla • Jewel Ruby Red Palette */
+      --gold-deep: #9A7209;
+      --gold-rich: #B8860B;
+      --gold-royal: #D4AF37;
+      --gold-bright: #E9CB67;
+      --gold-soft: #F7E8B5;
+
+      --vanilla-deep: #F3E5C2;
+      --vanilla-bg: #FAF1DC;
+      --vanilla-light: #FDF7E8;
+      --vanilla-card: rgba(255, 251, 240, 0.92);
+      --vanilla-pure: #FFFDF6;
+      --vanilla-border: #E7D5A8;
+
+      --ruby-deep: #780A18;
+      --ruby-base: #A41126;
+      --ruby-vivid: #C9183B;
+      --ruby-bright: #E0115F;
+      --ruby-glow: rgba(196, 24, 59, 0.34);
+
+      --ink: #24170B;
+      --ink-soft: #5A4835;
+      --green: #0F7A53;
+      --green-soft: #EAF8F0;
+      --green-border: #9EDBB9;
+      --amber: #9A5B06;
+      --amber-soft: #FEF5DD;
+      --amber-border: #ECCB78;
+
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Modern OS Fluid Motion Curves (macOS / iOS inspired) */
+      --ease-os-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--ink);
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 12% 8%, #FFFBF0 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, #F8E8BE 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, #F5E4BA 0%, transparent 55%),
+        var(--vanilla-bg);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= MOTION KEYFRAMES ================= */
+    @keyframes barDropIn {
+      from { opacity: 0; transform: translateY(-22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes osRiseIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes optionArrive {
+      0% { opacity: 0; transform: translateY(16px) scale(0.93); filter: blur(2.5px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes switchPop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes goldSheen {
+      0% { transform: translateX(-120%) skewX(-22deg); }
+      100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes svgFadeBloom {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.78; }
+    }
+
+    /* ================= GOLDEN TOP BAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      overflow: hidden;
+      background: linear-gradient(120deg, #B4840B 0%, #D4AF37 38%, #ECD06F 68%, #C69B24 100%);
+      border-bottom: 2px solid #9D730A;
+      box-shadow: 0 10px 30px -10px rgba(130, 92, 8, 0.42), inset 0 1px 0 rgba(255, 250, 226, 0.65);
+      padding: 16px 24px;
+      animation: barDropIn 700ms var(--ease-os-out) both;
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255, 253, 238, 0.32), transparent);
+      pointer-events: none;
+      animation: goldSheen 7.5s var(--ease-smooth) infinite;
+    }
+
+    .topbar-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 0;
+      background: #06142e;
+      border: 1.5px solid rgba(255, 248, 220, 0.72);
+      box-shadow: 0 5px 14px rgba(80, 52, 4, 0.28);
+      transition: transform 360ms var(--ease-spring), box-shadow 260ms ease;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand:hover .brand-icon {
+      transform: rotate(-5deg) scale(1.08);
+      box-shadow: 0 8px 18px rgba(80, 52, 4, 0.36);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #211404;
+      text-shadow: 0 1px 0 rgba(255, 248, 220, 0.65);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 13px;
+      background: rgba(255, 249, 230, 0.34);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(154, 114, 9, 0.28);
+    }
+
+    /* ================= RUBY RED CLICKABLE BUTTON SYSTEM ================= */
+    .ruby-btn,
+    .nav-btn,
+    .chip-btn,
+    .ask-btn,
+    .mod-pill {
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 214, 224, 0.28);
+      background: linear-gradient(135deg, var(--ruby-base) 0%, var(--ruby-vivid) 58%, var(--ruby-bright) 100%);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      will-change: transform, opacity;
+      transform: translateZ(0);
+      box-shadow: 0 4px 14px -3px var(--ruby-glow), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transition:
+        transform 340ms var(--ease-spring),
+        filter 220ms var(--ease-os-out),
+        box-shadow 260ms var(--ease-os-out),
+        border-color 220ms var(--ease-os-out);
+    }
+
+    .ruby-btn::before,
+    .nav-btn::before,
+    .chip-btn::before,
+    .ask-btn::before,
+    .mod-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
+      transform: translateX(-130%);
+      transition: transform 620ms var(--ease-os-out);
+      pointer-events: none;
+    }
+
+    .ruby-btn:hover,
+    .nav-btn:hover,
+    .chip-btn:hover,
+    .ask-btn:hover,
+    .mod-pill:hover {
+      transform: translateY(-2.5px) scale(1.025);
+      filter: brightness(1.08);
+      box-shadow: 0 10px 22px -5px rgba(176, 16, 52, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      border-color: rgba(255, 232, 163, 0.65);
+    }
+
+    .ruby-btn:hover::before,
+    .nav-btn:hover::before,
+    .chip-btn:hover::before,
+    .ask-btn:hover::before,
+    .mod-pill:hover::before {
+      transform: translateX(130%);
+    }
+
+    .ruby-btn:active,
+    .nav-btn:active,
+    .chip-btn:active,
+    .ask-btn:active,
+    .mod-pill:active {
+      transform: translateY(0) scale(0.965);
+      filter: brightness(0.95);
+    }
+
+    .nav-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      animation: optionArrive 600ms var(--ease-os-out) forwards;
+      animation-delay: calc(160ms + var(--i, 0) * 110ms);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #6E0714 0%, #9B111E 60%, #B81533 100%);
+      border-color: #FCE08B;
+      box-shadow: 0 0 0 2.5px rgba(252, 224, 139, 0.85), 0 8px 20px rgba(110, 7, 20, 0.45);
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FCE08B;
+      display: inline-block;
+      margin-left: 2px;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    /* ================= KEYWORDS STRIP (NO NOTE SECTION!) ================= */
+    .info-strip {
+      background: rgba(255, 250, 236, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--vanilla-border);
+      padding: 12px 24px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      opacity: 0;
+      animation: osRiseIn 680ms var(--ease-os-out) 220ms forwards;
+    }
+
+    .info-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kw-chip {
+      display: inline-block;
+      background: linear-gradient(135deg, #FFFDF5, #F9ECC7);
+      color: #5C3D06;
+      border: 1px solid #DFC47B;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(154, 114, 9, 0.1);
+      opacity: 0;
+      animation: optionArrive 540ms var(--ease-os-out) forwards;
+      animation-delay: calc(320ms + var(--i, 0) * 65ms);
+      transition: transform 280ms var(--ease-spring), border-color 200ms ease;
+    }
+
+    .kw-chip:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--gold-rich);
+    }
+
+    .kw-chip.static-chip {
+      opacity: 1;
+      animation: none;
+    }
+
+    /* ================= MAIN CONTAINER & VANILLA CARDS ================= */
+    .container {
+      max-width: 1220px;
+      margin: 24px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--vanilla-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--vanilla-border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow:
+        0 14px 36px -14px rgba(128, 92, 22, 0.16),
+        0 2px 6px rgba(128, 92, 22, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 360ms var(--ease-os-out), box-shadow 360ms var(--ease-os-out);
+    }
+
+    .card-enter {
+      opacity: 0;
+      animation: osRiseIn 740ms var(--ease-os-out) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    .card:hover {
+      box-shadow:
+        0 18px 42px -14px rgba(128, 92, 22, 0.21),
+        0 4px 10px rgba(128, 92, 22, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.26rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card h3 {
+      margin: 16px 0 9px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #543608;
+    }
+
+    /* ================= QUICK DEMO OPTIONS (SLOW FLUID ARRIVAL) ================= */
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .chip-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      opacity: 0;
+      animation: optionArrive 640ms var(--ease-os-out) forwards;
+      animation-delay: calc(var(--base-delay, 440ms) + var(--i, 0) * 95ms);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      opacity: 0;
+      animation: osRiseIn 680ms var(--ease-os-out) 760ms forwards;
+    }
+
+    .q-input {
+      flex: 1 1 380px;
+      padding: 13px 16px;
+      border: 1.5px solid #DFCA96;
+      border-radius: 12px;
+      background: var(--vanilla-pure);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      font-weight: 500;
+      outline: none;
+      box-shadow: inset 0 2px 4px rgba(128, 92, 22, 0.05);
+      transition: border-color 220ms ease, box-shadow 240ms var(--ease-os-out), transform 220ms var(--ease-os-out);
+    }
+
+    .q-input:focus {
+      border-color: var(--ruby-vivid);
+      box-shadow: 0 0 0 4px rgba(201, 24, 59, 0.14), inset 0 1px 2px rgba(0, 0, 0, 0.03);
+      transform: translateY(-1px);
+    }
+
+    .ask-btn {
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* Modern OS Sliding Toggle Switch */
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: #F8EED4;
+      border: 1px solid var(--vanilla-border);
+      transition: background 200ms ease;
+    }
+
+    .toggle-label:hover { background: #F4E4BE; }
+
+    .os-switch {
+      position: relative;
+      width: 44px;
+      height: 25px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #D6C396;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      transition: background 280ms var(--ease-os-out);
+      margin: 0;
+    }
+
+    .os-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #FFFDF7;
+      box-shadow: 0 2px 6px rgba(36, 23, 11, 0.25);
+      transition: transform 340ms var(--ease-spring);
+    }
+
+    .os-switch:checked {
+      background: linear-gradient(135deg, var(--ruby-base), var(--ruby-bright));
+    }
+
+    .os-switch:checked::after {
+      transform: translateX(19px);
+    }
+
+    /* ================= BANNERS, KPIS & TRACE ================= */
+    .banner {
+      padding: 15px 18px;
+      border-radius: 13px;
+      margin: 14px 0;
+      border: 1.5px solid;
+      animation: osRiseIn 520ms var(--ease-os-out) both;
+    }
+
+    .banner-success { background: var(--green-soft); border-color: var(--green-border); color: #094A32; }
+    .banner-warn { background: var(--amber-soft); border-color: var(--amber-border); color: #6F3E04; }
+    .banner-info { background: #FDF3D6; border-color: #E2C374; color: #4A3106; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 13px;
+      margin: 14px 0 18px;
+    }
+
+    .kpi {
+      background: linear-gradient(180deg, #FFFDF6 0%, #FAF0D7 100%);
+      border: 1px solid var(--vanilla-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px -8px rgba(128, 92, 22, 0.2);
+      opacity: 0;
+      animation: switchPop 520ms var(--ease-os-out) forwards;
+      animation-delay: calc(var(--i, 0) * 75ms);
+      transition: transform 300ms var(--ease-spring);
+    }
+
+    .kpi:hover { transform: translateY(-3px); }
+    .kpi .k-label { font-size: 0.76rem; color: var(--ink-soft); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi .k-val { font-size: 1.62rem; font-weight: 800; color: var(--ruby-base); margin-top: 3px; }
+    .kpi .k-sub { font-size: 0.82rem; color: var(--green); font-weight: 700; margin-top: 3px; }
+
+    .assign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 9px;
+      margin: 10px 0 16px;
+    }
+
+    .assign-cell {
+      border: 1.5px solid var(--vanilla-border);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: center;
+      background: var(--vanilla-light);
+      opacity: 0;
+      animation: switchPop 480ms var(--ease-spring) forwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+      transition: transform 280ms var(--ease-spring);
+    }
+
+    .assign-cell:hover { transform: translateY(-2px); }
+    .assign-cell.is-true {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      box-shadow: 0 4px 12px -4px rgba(15, 122, 83, 0.22);
+    }
+    .assign-cell .ak { font-family: var(--mono); font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+    .assign-cell .av { font-size: 0.82rem; font-weight: 600; margin-top: 3px; color: var(--ink-soft); }
+    .assign-cell.is-true .av { color: var(--green); }
+
+    /* ================= TABLES (WARM GOLD & VANILLA) ================= */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid var(--vanilla-border);
+      background: var(--vanilla-pure);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid #EFE1BE;
+      border-right: 1px solid #F3E7C9;
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      background: linear-gradient(135deg, #9A7009 0%, #BD8F17 100%);
+      color: #FFFDF7;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    tbody tr {
+      background: var(--vanilla-pure);
+      transition: background 180ms ease;
+    }
+
+    tbody tr:nth-child(even) { background: #FAF1DB; }
+    tbody tr:hover { background: #F5E5BF; }
+    tr.row-winner td { background: var(--green-soft) !important; font-weight: 700; }
+    tr.row-fired td { background: #FDF0CE; }
+    tr.row-selected td { background: #FDECEF !important; font-weight: 700; }
+    tr.row-active-tt td { background: var(--green-soft) !important; font-weight: 700; border-top: 1.5px solid var(--green-border); border-bottom: 1.5px solid var(--green-border); }
+    tr.row-active-tt.is-false td { background: var(--amber-soft) !important; border-top: 1.5px solid var(--amber-border); border-bottom: 1.5px solid var(--amber-border); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .b-win { background: var(--green); color: #fff; }
+    .b-fire { background: var(--ruby-base); color: #fff; }
+    .b-sel { background: #780A18; color: #FCE08B; border: 1px solid #D4AF37; }
+    .b-amber { background: var(--amber-soft); color: #7C4704; border: 1px solid var(--amber-border); }
+    .b-off { background: #EDE0C0; color: var(--ink-soft); }
+    .b-pass { background: #E3F6EC; color: #0B5E3F; border: 1px solid #96D8B4; }
+
+    .chip-btn.active-sample {
+      background: linear-gradient(135deg, #6E0714 0%, #9B111E 60%, #B81533 100%);
+      border-color: #FCE08B;
+      box-shadow: 0 0 0 2.5px rgba(212, 175, 55, 0.9), 0 8px 20px rgba(110, 7, 20, 0.38);
+    }
+
+    .context-bar {
+      background: linear-gradient(135deg, rgba(255, 252, 242, 0.96), rgba(250, 238, 206, 0.92));
+      border: 1.5px solid #DFC276;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px -14px rgba(128, 92, 22, 0.2);
+    }
+
+    .context-bar .chip-btn {
+      opacity: 1;
+      animation: none;
+    }
+
+    .context-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .context-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .inline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+      padding: 10px 12px;
+      background: #FAF0D6;
+      border: 1px solid var(--vanilla-border);
+      border-radius: 12px;
+      font-size: 0.86rem;
+    }
+
+    .inline-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #543608;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      display: inline-block;
+      border: 1.5px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .kw-chip.is-active-kw {
+      background: linear-gradient(135deg, #E3F6EC, #C3EED7);
+      color: #094A32;
+      border-color: #0F7A53;
+    }
+
+    /* ================= MODULE PILLS (RUBY RED) ================= */
+    .mod-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .mod-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      animation: optionArrive 540ms var(--ease-os-out) forwards;
+      animation-delay: calc(60ms + var(--i, 0) * 75ms);
+    }
+
+    .mod-pill.active {
+      background: linear-gradient(135deg, #6E0714 0%, #9B111E 60%, #B81533 100%);
+      border-color: #FCE08B;
+      box-shadow: 0 0 0 2.5px rgba(212, 175, 55, 0.88), 0 8px 20px rgba(110, 7, 20, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .mod-panel {
+      animation: osRiseIn 520ms var(--ease-os-out) both;
+    }
+
+    /* After initial arrival finishes, switching back to Chat tab glides in snappily without re-waiting */
+    body.intro-done #view-chat .card-enter,
+    body.intro-done #view-chat .input-row {
+      animation: osRiseIn 360ms var(--ease-os-out) both;
+      animation-delay: 0ms;
+    }
+    body.intro-done #view-chat > .card > .quick-row .chip-btn {
+      animation: optionArrive 340ms var(--ease-os-out) both;
+      animation-delay: calc(var(--i, 0) * 35ms);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .two-col table th {
+      white-space: normal;
+    }
+
+    .two-col table th,
+    .two-col table td {
+      padding: 8px 9px;
+      font-size: 0.84rem;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 7px 5px !important;
+      font-size: 0.79rem !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+    }
+
+    .code-box {
+      background: #F8EED4;
+      border: 1px solid #E4CE98;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      word-break: break-word;
+      margin: 8px 0 14px;
+      color: var(--ink);
+    }
+
+    .svg-box {
+      background: var(--vanilla-pure);
+      border: 1px solid var(--vanilla-border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      overflow-x: auto;
+      animation: svgFadeBloom 620ms var(--ease-os-out) both;
+    }
+
+    .svg-box svg { max-width: 100%; height: auto; }
+
+    select.rule-select {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #D7BA72;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--vanilla-pure);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    select.rule-select:focus {
+      border-color: var(--ruby-vivid);
+      box-shadow: 0 0 0 3px rgba(201, 24, 59, 0.16);
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--ink-soft); font-size: 0.9rem; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: rgba(212, 175, 55, 0.15);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #5C220A;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      padding: 18px 20px 34px;
+      opacity: 0;
+      animation: osRiseIn 700ms var(--ease-os-out) 600ms forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .nav-btn, .info-strip, .kw-chip, .card-enter, .chip-btn, .input-row, .kpi, .assign-cell, .mod-pill, footer {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon"><img src="/logo.png" alt="DM FAQ Chatbot Logo" /></div>
+        <h1>Discrete Mathematics Rule-Based FAQ Chatbot</h1>
+      </div>
+      <div class="nav-tabs">
+        <button id="tab-chat-btn" class="nav-btn active" style="--i:0" onclick="switchTab('chat')">💬 Chatbot (Explain Mode)</button>
+        <button id="tab-analyzer-btn" class="nav-btn" style="--i:1" onclick="switchTab('analyzer')">📊 Discrete Maths Analyzer (Modules 1–4)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="info-strip">
+    <div class="info-inner">
+      <strong>Keywords (K, n = 7 → 2⁷ = 128 states):</strong>
+      <span class="kw-chip" style="--i:0">fee</span>
+      <span class="kw-chip" style="--i:1">deadline</span>
+      <span class="kw-chip" style="--i:2">exam</span>
+      <span class="kw-chip" style="--i:3">hostel</span>
+      <span class="kw-chip" style="--i:4">scholarship</span>
+      <span class="kw-chip" style="--i:5">library</span>
+      <span class="kw-chip" style="--i:6">timetable</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ==================== CHATBOT TAB ==================== -->
+    <section id="view-chat">
+      <div class="card card-enter" style="--delay: 300ms;">
+        <h2>Ask a University FAQ Question</h2>
+        <div class="quick-row" id="chat-sample-row">
+          <button class="chip-btn" data-sample="How do hostel rooms and mess work?" style="--i:0" onclick="askSample('How do hostel rooms and mess work?')">Simple Match (R9)</button>
+          <button class="chip-btn" data-sample="What is the lastdate for tuition dues with scholarship waiver?" style="--i:1" onclick="askSample('What is the lastdate for tuition dues with scholarship waiver?')">Specificity Winner (R2)</button>
+          <button class="chip-btn" data-sample="What is the tuition fee?" style="--i:2" onclick="askSample('What is the tuition fee?')">Negation ¬ (R3)</button>
+          <button class="chip-btn" data-sample="When is the scholarship cutoff date?" style="--i:3" onclick="askSample('When is the scholarship cutoff date?')">OR Rule ∨ (R6)</button>
+          <button class="chip-btn" data-sample="When is the fee payment deadline?" style="--i:4" onclick="askSample('When is the fee payment deadline?')">Equiv. Tie-Break (R1≡R12)</button>
+          <button class="chip-btn" data-sample="Where is the campus cafeteria?" style="--i:5" onclick="askSample('Where is the campus cafeteria?')">Fallback ¬(∨Aj)</button>
+        </div>
+        <form class="input-row" onsubmit="event.preventDefault(); submitQuestion();">
+          <input id="q-input" class="q-input" type="text" value="What is the lastdate for tuition dues with scholarship waiver?" placeholder="Type any university FAQ question..." />
+          <button class="ask-btn" type="submit">Ask Chatbot</button>
+          <label class="toggle-label">
+            <input id="explain-toggle" class="os-switch" type="checkbox" checked onchange="renderChat()" />
+            Explain Mode
+          </label>
+        </form>
+
+        <div id="chat-reply-area"></div>
+        <div id="chat-followups-area"></div>
+      </div>
+
+      <div id="explain-card" class="card card-enter" style="--delay: 520ms;">
+        <h2>🔍 Explain Mode — Live Discrete Mathematics Trace</h2>
+        <div id="explain-content"><p class="muted">Running live Python inference engine...</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== ANALYZER TAB ==================== -->
+    <section id="view-analyzer" class="hidden">
+      <div id="analyzer-context-bar" class="context-bar"></div>
+
+      <div class="mod-pills" id="mod-pills-bar">
+        <button class="mod-pill active" style="--i:0" data-mod="m1" onclick="switchMod('m1')">Module 1: Logic &amp; Proofs</button>
+        <button class="mod-pill" style="--i:1" data-mod="m2" onclick="switchMod('m2')">Module 2: Sets, Relations &amp; Functions</button>
+        <button class="mod-pill" style="--i:2" data-mod="m3" onclick="switchMod('m3')">Module 3: Combinatorics &amp; Probability</button>
+        <button class="mod-pill" style="--i:3" data-mod="m4" onclick="switchMod('m4')">Module 4: Graphs &amp; Trees</button>
+      </div>
+
+      <div id="analyzer-loading" class="card card-enter"><p class="muted">Loading live Python Discrete Mathematics Analyzer (Modules 1–4)...</p></div>
+
+      <div id="mod-m1" class="mod-panel hidden"></div>
+      <div id="mod-m2" class="mod-panel hidden"></div>
+      <div id="mod-m3" class="mod-panel hidden"></div>
+      <div id="mod-m4" class="mod-panel hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    Discrete Mathematics Project &bull; Core logic in pure Python standard library (<code>chatbot/*.py</code>) deployed on Vercel.
+  </footer>
+
+  <script>
+    const SAMPLE_OPTIONS = [
+      { label: 'Simple Match (R9)', q: 'How do hostel rooms and mess work?' },
+      { label: 'Specificity Winner (R2)', q: 'What is the lastdate for tuition dues with scholarship waiver?' },
+      { label: 'Negation ¬ (R3)', q: 'What is the tuition fee?' },
+      { label: 'OR Rule ∨ (R6)', q: 'When is the scholarship cutoff date?' },
+      { label: 'Equiv. Tie-Break (R1≡R12)', q: 'When is the fee payment deadline?' },
+      { label: 'Fallback ¬(∨Aj)', q: 'Where is the campus cafeteria?' },
+    ];
+
+    let lastChat = null;
+    let activeQuestion = 'What is the lastdate for tuition dues with scholarship waiver?';
+    let analyzerData = null;
+    let analyzerDirty = true;
+    let activeTab = 'chat';
+    let activeMod = 'm1';
+    let selectedRuleId = 'R2';
+    let customVenn = null;
+    let customBfsRoot = null;
+    let customSpFrom = null;
+    let customSpTo = null;
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function compactFormula(f, maxLen = 24) {
+      return f.length > maxLen ? f.slice(0, maxLen - 1) + '…' : f;
+    }
+
+    function replayAnim(el) {
+      if (!el) return;
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    }
+
+    function syncSampleButtons() {
+      const qTrim = (activeQuestion || '').trim();
+      document.querySelectorAll('[data-sample]').forEach(btn => {
+        btn.classList.toggle('active-sample', btn.dataset.sample === qTrim);
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const chatSec = document.getElementById('view-chat');
+      const anSec = document.getElementById('view-analyzer');
+      chatSec.classList.toggle('hidden', tab !== 'chat');
+      anSec.classList.toggle('hidden', tab !== 'analyzer');
+      document.getElementById('tab-chat-btn').classList.toggle('active', tab === 'chat');
+      document.getElementById('tab-analyzer-btn').classList.toggle('active', tab === 'analyzer');
+      if (tab === 'analyzer') {
+        document.querySelectorAll('#mod-pills-bar .mod-pill').forEach(replayAnim);
+        if (!analyzerData || analyzerDirty) {
+          loadAnalyzer();
+        } else {
+          renderAnalyzerContextBar();
+          switchMod(activeMod);
+        }
+      } else {
+        syncSampleButtons();
+      }
+    }
+
+    function switchMod(mod) {
+      activeMod = mod;
+      document.querySelectorAll('.mod-pill').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
+      document.querySelectorAll('.mod-panel').forEach(p => p.classList.add('hidden'));
+      if (analyzerData) {
+        const panel = document.getElementById('mod-' + mod);
+        panel.classList.remove('hidden');
+        replayAnim(panel);
+      }
+    }
+
+    function askSample(q) {
+      document.getElementById('q-input').value = q;
+      submitQuestion();
+    }
+
+    async function selectAnalyzerSample(q) {
+      document.getElementById('q-input').value = q;
+      activeQuestion = q.trim();
+      customVenn = null;
+      customBfsRoot = null;
+      customSpFrom = null;
+      customSpTo = null;
+      syncSampleButtons();
+      document.getElementById('analyzer-loading').classList.remove('hidden');
+      try {
+        const resp = await fetch('/api/chat?q=' + encodeURIComponent(activeQuestion));
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        lastChat = await resp.json();
+        renderChat();
+        if (lastChat.winner) {
+          selectedRuleId = lastChat.winner;
+        }
+        await loadAnalyzer();
+      } catch (err) {
+        document.getElementById('analyzer-loading').innerHTML =
+          '<div class="banner banner-warn"><strong>Analyzer Sync Error:</strong> ' + esc(err.message) + '</div>';
+      }
+    }
+
+    function selectRule(ruleId) {
+      selectedRuleId = ruleId;
+      customVenn = null;
+      customBfsRoot = null;
+      customSpFrom = null;
+      customSpTo = null;
+      loadAnalyzer();
+    }
+
+    function updateVenn() {
+      const a = document.getElementById('venn-sel-a')?.value;
+      const b = document.getElementById('venn-sel-b')?.value;
+      const c = document.getElementById('venn-sel-c')?.value;
+      if (a && b && c) {
+        customVenn = [a, b, c];
+        loadAnalyzer();
+      }
+    }
+
+    function updateConvGraph() {
+      const bfsSel = document.getElementById('conv-bfs-root')?.value;
+      const spFromSel = document.getElementById('conv-sp-from')?.value;
+      const spToSel = document.getElementById('conv-sp-to')?.value;
+      customBfsRoot = bfsSel || null;
+      customSpFrom = spFromSel || null;
+      customSpTo = spToSel || null;
+      loadAnalyzer();
+    }
+
+    async function submitQuestion() {
+      const q = document.getElementById('q-input').value.trim();
+      if (!q) return;
+      activeQuestion = q;
+      syncSampleButtons();
+      document.getElementById('chat-reply-area').innerHTML = '<div class="banner banner-info">Evaluating via <code>/api/chat</code>...</div>';
+      try {
+        const resp = await fetch('/api/chat?q=' + encodeURIComponent(q));
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        lastChat = await resp.json();
+        if (lastChat.winner) {
+          selectedRuleId = lastChat.winner;
+        }
+        customVenn = null;
+        customBfsRoot = null;
+        customSpFrom = null;
+        customSpTo = null;
+        analyzerDirty = true;
+        renderChat();
+        if (activeTab === 'analyzer') {
+          loadAnalyzer();
+        }
+      } catch (err) {
+        document.getElementById('chat-reply-area').innerHTML =
+          '<div class="banner banner-warn"><strong>API Error:</strong> ' + esc(err.message) + '</div>';
+      }
+    }
+
+    function renderChat() {
+      if (!lastChat) return;
+      const d = lastChat;
+      syncSampleButtons();
+      const replyEl = document.getElementById('chat-reply-area');
+      if (d.winner) {
+        replyEl.innerHTML = `
+          <div class="banner banner-success">
+            <strong>Winning Rule ${esc(d.winner)} (${esc(d.winner_rule.name)}):</strong><br/>
+            ${esc(d.reply)}
+          </div>`;
+      } else {
+        replyEl.innerHTML = `
+          <div class="banner banner-warn">
+            <strong>Fallback Triggered (<code>¬(A₁ ∨ … ∨ A₁₂)</code>):</strong><br/>
+            ${esc(d.reply)}
+          </div>`;
+      }
+
+      const fuEl = document.getElementById('chat-followups-area');
+      if (d.followups && d.followups.length) {
+        fuEl.innerHTML = '<div style="margin-top:12px;"><strong style="font-size:0.89rem;color:#543608;">🔗 Suggested Follow-Up Questions (Conversation Graph Edges):</strong><div class="quick-row" style="margin-top:8px;">' +
+          d.followups.map((f, idx) =>
+            `<button class="chip-btn" style="--base-delay:90ms;--i:${idx}" onclick="askSample(${JSON.stringify(f.question).replace(/"/g,'&quot;')})">[${esc(f.topic)}] ${esc(f.question)}</button>`
+          ).join('') + '</div></div>';
+      } else {
+        fuEl.innerHTML = '';
+      }
+
+      const explainOn = document.getElementById('explain-toggle').checked;
+      document.getElementById('explain-card').classList.toggle('hidden', !explainOn);
+      if (!explainOn) return;
+
+      const wChips = d.word_set.length
+        ? d.word_set.map(w => `<span class="kw-chip static-chip">${esc(w)}</span>`).join(' ')
+        : '<span class="muted">∅ (empty set)</span>';
+
+      const assignHtml = d.keywords.map((k, idx) => {
+        const val = d.assignment[k];
+        return `<div class="assign-cell ${val ? 'is-true' : ''}" style="--i:${idx}">
+          <div class="ak">${esc(k)}</div>
+          <div class="av">${val ? 'True (1)' : 'False (0)'}</div>
+        </div>`;
+      }).join('');
+
+      const rowsHtml = d.rule_evaluations.map(r => {
+        const cls = r.is_winner ? 'row-winner' : (r.fired ? 'row-fired' : '');
+        const badge = r.is_winner
+          ? '<span class="badge b-win">WINNER</span>'
+          : (r.fired ? '<span class="badge b-fire">Fired (dominated/tied)</span>' : '<span class="badge b-off">False</span>');
+        return `<tr class="${cls}">
+          <td><strong>${esc(r.id)}</strong></td>
+          <td><code>${esc(r.formatted)}</code></td>
+          <td>${r.priority}</td>
+          <td>${r.fired ? 'TRUE' : 'False'}</td>
+          <td>${badge}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('explain-content').innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi" style="--i:0"><div class="k-label">Word Set |W(q)|</div><div class="k-val">${d.word_set.length}</div></div>
+          <div class="kpi" style="--i:1"><div class="k-label">Rules Fired</div><div class="k-val">${d.fired_rules.length}</div></div>
+          <div class="kpi" style="--i:2"><div class="k-label">Winning Rule</div><div class="k-val">${esc(d.winner || 'FALLBACK')}</div></div>
+        </div>
+        <h3>1. Preprocessing — Canonical Word Set W(q)</h3>
+        <div>{ ${wChips} }</div>
+        <h3>2. Truth Assignment — Predicate contains(q, kᵢ) ≡ ∃w ∈ W(q): w = kᵢ</h3>
+        <div class="assign-grid">${assignHtml}</div>
+        <div class="banner banner-info"><strong>3. Conflict Resolution (Specificity Poset + Priority):</strong> ${esc(d.reason_text)}</div>
+        <div class="code-box"><strong>4. Modus Ponens Inference:</strong> ${esc(d.modus_ponens)}</div>
+        <h3>5. All 12 Propositional Rules Evaluated Under v</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rule</th><th>Condition (Aⱼ)</th><th>Priority</th><th>Evaluates To</th><th>Status</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function loadAnalyzer(ruleIdOverride) {
+      if (ruleIdOverride) {
+        selectedRuleId = ruleIdOverride;
+      }
+      const params = new URLSearchParams();
+      params.set('rule', selectedRuleId);
+      if (activeQuestion && activeQuestion.trim()) {
+        params.set('q', activeQuestion.trim());
+      }
+      if (customVenn && customVenn.length === 3) {
+        params.set('venn', customVenn.join(','));
+      }
+      if (customBfsRoot) params.set('bfs', customBfsRoot);
+      if (customSpFrom) params.set('sp_from', customSpFrom);
+      if (customSpTo) params.set('sp_to', customSpTo);
+
+      const loadBox = document.getElementById('analyzer-loading');
+      loadBox.innerHTML = '<p class="muted">Updating live Python Discrete Mathematics Analyzer (Modules 1–4)...</p>';
+      loadBox.classList.remove('hidden');
+      try {
+        const resp = await fetch('/api/analyze?' + params.toString());
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        analyzerData = await resp.json();
+        analyzerDirty = false;
+        loadBox.classList.add('hidden');
+        renderAnalyzerContextBar();
+        renderAnalyzer();
+        switchMod(activeMod);
+      } catch (err) {
+        loadBox.innerHTML =
+          '<div class="banner banner-warn"><strong>Analyzer API Error:</strong> ' + esc(err.message) + '</div>';
+      }
+    }
+
+    function renderAnalyzerContextBar() {
+      const box = document.getElementById('analyzer-context-bar');
+      if (!box || !analyzerData) return;
+      const d = analyzerData;
+      const aq = d.active_query;
+      const ruleOptions = d.rules.map(r =>
+        `<option value="${esc(r.id)}" ${r.id === d.selected_rule.id ? 'selected' : ''}>${esc(r.id)}: ${esc(r.formatted)}</option>`
+      ).join('');
+      const sampleBtns = SAMPLE_OPTIONS.map((opt, idx) => {
+        const isAct = (activeQuestion || '').trim() === opt.q;
+        return `<button class="chip-btn ${isAct ? 'active-sample' : ''}" data-sample="${esc(opt.q)}" style="--base-delay:0ms;--i:${idx}" onclick="selectAnalyzerSample(${JSON.stringify(opt.q).replace(/"/g,'&quot;')})">${esc(opt.label)}</button>`;
+      }).join('');
+
+      let statusHtml = '';
+      if (aq) {
+        const trueKws = d.keywords.filter(k => aq.assignment[k]);
+        const kwText = trueKws.length
+          ? trueKws.map(k => `<span class="kw-chip static-chip is-active-kw">${esc(k)}=T</span>`).join(' ')
+          : '<span class="badge b-amber">All 7 keywords = F (∅)</span>';
+        const winBadge = aq.winner
+          ? `<span class="badge b-win">Winner: ${esc(aq.winner)}</span>`
+          : `<span class="badge b-amber">FALLBACK ¬(∨Aⱼ)</span>`;
+        statusHtml = `
+          <div class="context-meta">
+            <strong>Active Query:</strong> <code>${esc(aq.question)}</code>
+            ${winBadge}
+            <span><strong>Fired:</strong> ${aq.fired_rules.length ? aq.fired_rules.map(id => `<code>${esc(id)}</code>`).join(', ') : '<code>none (0)</code>'}</span>
+            <span><strong>True Atoms:</strong> ${kwText}</span>
+          </div>`;
+      } else {
+        statusHtml = `<div class="context-meta"><strong>Inspecting Rule:</strong> <code>${esc(d.selected_rule.id)}</code> — select any of the 6 example options below to drive live highlights across Modules 1–4.</div>`;
+      }
+
+      box.innerHTML = `
+        <div class="context-top">
+          <div>
+            <strong style="font-size:0.98rem;color:#3F2B08;">🎯 Live Scenario &amp; Rule Sync (Updates Truth Tables, Graphs &amp; All 4 Modules)</strong>
+          </div>
+          <label><strong>Inspect Rule:</strong> <select class="rule-select" onchange="selectRule(this.value)">${ruleOptions}</select></label>
+        </div>
+        <div class="quick-row" style="margin-bottom:10px;">${sampleBtns}</div>
+        ${statusHtml}
+      `;
+    }
+
+    function buildVennSVG(v, meta) {
+      const unionSz = 128 - v['000'];
+      const [ra, rb, rc] = meta.rules;
+      const act = meta.active_region;
+      const regionCoords = {
+        '100': [200, 175], '010': [440, 175], '001': [320, 340],
+        '110': [320, 158], '101': [255, 255], '011': [385, 255], '111': [320, 222]
+      };
+      const regionSvg = Object.entries(regionCoords).map(([key, [x, y]]) => {
+        const isAct = act === key;
+        const halo = isAct
+          ? `<circle cx="${x}" cy="${y - 6}" r="23" fill="#0F7A53" fill-opacity="0.22" stroke="#0F7A53" stroke-width="2.6"/>
+             <text x="${x}" y="${y + 13}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0B5E3F">★ v</text>`
+          : '';
+        return `${halo}<text x="${x}" y="${isAct ? y - 1 : y}" text-anchor="middle" font-size="${key==='111'?21:20}" font-weight="700" fill="${isAct ? '#094A32' : '#24170B'}">${v[key]}</text>`;
+      }).join('');
+
+      const outActive = act === '000';
+      const outRect = outActive
+        ? `<rect x="458" y="344" width="154" height="56" rx="10" fill="#EAF8F0" stroke="#0F7A53" stroke-width="2.6"/>
+           <text x="535" y="363" text-anchor="middle" font-size="11.5" font-weight="800" fill="#094A32">★ Outside all three (v):</text>
+           <text x="535" y="384" text-anchor="middle" font-size="16" font-weight="800" fill="#094A32">${v['000']}</text>`
+        : `<rect x="464" y="348" width="146" height="48" rx="9" fill="#F6E8C3" stroke="#C5A044"/>
+           <text x="537" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#5A4212">Outside all three:</text>
+           <text x="537" y="387" text-anchor="middle" font-size="15" font-weight="700" fill="#24170B">${v['000']}</text>`;
+
+      const lblA = `${ra.id}: ${compactFormula(ra.formatted, 20)} (${ra.models})`;
+      const lblB = `${rb.id}: ${compactFormula(rb.formatted, 24)} (${rb.models})`;
+      const lblC = `${rc.id}: ${compactFormula(rc.formatted, 24)} (${rc.models})`;
+
+      return `<svg viewBox="0 0 640 430" width="600" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="12" width="616" height="406" rx="16" fill="#FFFDF6" stroke="#B8860B" stroke-width="2"/>
+        <text x="30" y="38" font-size="12.5" font-weight="700" fill="#3F2B08">Universe U = {T, F}⁷ (|U| = 128) | Union |${esc(ra.id)} ∪ ${esc(rb.id)} ∪ ${esc(rc.id)}| = ${unionSz}</text>
+        <circle cx="245" cy="185" r="102" fill="#C9183B" fill-opacity="0.18" stroke="#A41126" stroke-width="2.5"/>
+        <circle cx="395" cy="185" r="102" fill="#0F7A53" fill-opacity="0.20" stroke="#0F7A53" stroke-width="2.5"/>
+        <circle cx="320" cy="285" r="102" fill="#D4AF37" fill-opacity="0.26" stroke="#9A7209" stroke-width="2.5"/>
+        <text x="172" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8A0E22">${esc(lblA)}</text>
+        <text x="465" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0B5E3F">${esc(lblB)}</text>
+        <text x="320" y="407" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7D5A07">${esc(lblC)}</text>
+        ${regionSvg}
+        ${outRect}
+      </svg>`;
+    }
+
+    function buildHasseSVG(edges, activeQuery, selRuleId) {
+      const pos = {
+        R6: [95, 62], R4: [315, 62], R8: [690, 62],
+        R1: [220, 182], R3: [410, 182], R5: [600, 182], R7: [780, 182],
+        R2: [145, 308], R9: [375, 308], R10: [565, 308], R11: [755, 308]
+      };
+      const labels = {
+        R1: 'fee ∧ deadline [R1≡R12]', R2: 'fee ∧ dead. ∧ schol.', R3: 'fee ∧ ¬deadline',
+        R4: 'fee', R5: 'exam ∧ timetable', R6: 'dead. ∧ (exam∨schol.)',
+        R7: 'exam ∧ ¬timetable', R8: 'exam', R9: 'hostel ∧ ¬fee',
+        R10: 'schol. ∧ ¬deadline', R11: 'lib. ∧ (time.∨exam)'
+      };
+      const norm = id => (id === 'R12' ? 'R1' : id);
+      const firedSet = new Set((activeQuery ? activeQuery.fired_rules : []).map(norm));
+      const winnerNode = activeQuery && activeQuery.winner ? norm(activeQuery.winner) : null;
+      const selectedNode = norm(selRuleId);
+      const isFallback = activeQuery && !activeQuery.winner;
+
+      const deg = {};
+      edges.forEach(([u,v]) => { deg[u] = (deg[u]||0)+1; deg[v] = (deg[v]||0)+1; });
+      const arrowSvg = edges.map(([u,v]) => {
+        const [x1,y1] = pos[u], [x2,y2] = pos[v];
+        const activeEdge = firedSet.has(u) && firedSet.has(v);
+        const selEdge = u === selectedNode || v === selectedNode;
+        const col = activeEdge ? '#0F7A53' : (selEdge ? '#C9183B' : '#A41126');
+        const sw = activeEdge ? 3.8 : (selEdge ? 3.0 : 2.2);
+        const op = isFallback ? 0.45 : (activeEdge || selEdge || !activeQuery ? 1 : 0.45);
+        const marker = activeEdge ? 'url(#arr-win)' : 'url(#arr)';
+        return `<line x1="${x1}" y1="${y1-26}" x2="${x2}" y2="${y2+28}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${op}" marker-end="${marker}"/>`;
+      }).join('');
+
+      const transActive = firedSet.has('R2') && firedSet.has('R4');
+      const nodeSvg = Object.keys(pos).map(id => {
+        const [x,y] = pos[id];
+        const isWin = id === winnerNode;
+        const isFired = firedSet.has(id);
+        const isSel = id === selectedNode;
+        const isMerged = id === 'R1';
+        let fc = isMerged ? '#FBE9B4' : (deg[id] ? '#FDECEF' : '#F8EED6');
+        let ec = isMerged ? '#B8860B' : (deg[id] ? '#B91634' : '#BFA878');
+        let sw = 2;
+        if (isWin) { fc = '#D8F5E5'; ec = '#0F7A53'; sw = 3.2; }
+        else if (isFired) { fc = '#FEF0C3'; ec = '#D97706'; sw = 2.8; }
+        else if (isSel) { fc = '#FDE3EA'; ec = '#C9183B'; sw = 3.0; }
+        const opacity = (isFallback && !isSel) ? 0.58 : 1;
+
+        let tagSvg = '';
+        if (isWin) {
+          tagSvg = `<rect x="${x-38}" y="${y-39}" width="76" height="16" rx="8" fill="#0F7A53"/>
+            <text x="${x}" y="${y-28}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">★ WINNER</text>`;
+        } else if (isFired) {
+          tagSvg = `<rect x="${x-26}" y="${y-39}" width="52" height="16" rx="8" fill="#D97706"/>
+            <text x="${x}" y="${y-28}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">FIRED</text>`;
+        } else if (isSel) {
+          tagSvg = `<rect x="${x-36}" y="${y-39}" width="72" height="16" rx="8" fill="#A41126"/>
+            <text x="${x}" y="${y-28}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FCE08B">INSPECTED</text>`;
+        }
+        const selRing = (isSel && (isWin || isFired))
+          ? `<rect x="${x-80}" y="${y-29}" width="160" height="58" rx="13" fill="none" stroke="#C9183B" stroke-width="2" stroke-dasharray="5,3"/>`
+          : '';
+        return `<g opacity="${opacity}">${selRing}
+          <rect x="${x-76}" y="${y-25}" width="152" height="50" rx="10" fill="${fc}" stroke="${ec}" stroke-width="${sw}"/>
+          <text x="${x}" y="${y-5}" text-anchor="middle" font-size="13" font-weight="700" fill="#24170B">${id}</text>
+          <text x="${x}" y="${y+13}" text-anchor="middle" font-size="10.2" fill="#5A4835">${esc(labels[id])}</text>
+          ${tagSvg}</g>`;
+      }).join('');
+
+      return `<svg viewBox="0 0 880 375" width="840" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#A41126"/></marker>
+          <marker id="arr-win" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#0F7A53"/></marker>
+        </defs>
+        <path d="M 185 282 Q 245 152 296 90" fill="none" stroke="${transActive ? '#0F7A53' : '#A68B55'}" stroke-width="${transActive ? 3 : 2}" stroke-dasharray="6,4"/>
+        ${arrowSvg}${nodeSvg}
+        <rect x="132" y="109" width="146" height="20" rx="6" fill="#FFFDF6" fill-opacity="0.95" stroke="${transActive ? '#0F7A53' : '#E4CE98'}"/>
+        <text x="205" y="123" text-anchor="middle" font-size="10.2" font-style="italic" fill="${transActive ? '#094A32' : '#6B5324'}">transitive omitted: R2 ⇒ R4</text>
+      </svg>`;
+    }
+
+    function buildParseTreeSVG(pt) {
+      const children = {};
+      pt.nodes.forEach(([id]) => { children[id] = []; });
+      pt.edges.forEach(([u,v]) => children[u].push(v));
+      const pos = {};
+      function place(id, x, y, dx) {
+        pos[id] = [x, y];
+        const ch = children[id];
+        if (ch.length === 1) place(ch[0], x, y + 88, dx * 0.65);
+        else if (ch.length === 2) {
+          place(ch[0], x - dx, y + 88, dx * 0.56);
+          place(ch[1], x + dx, y + 88, dx * 0.56);
+        }
+      }
+      place(0, 320, 48, 150);
+      const maxY = Math.max(...Object.values(pos).map(p => p[1])) + 60;
+      const nv = pt.node_values || null;
+
+      const eSvg = pt.edges.map(([u,v]) => {
+        const childTrue = nv ? nv[String(v)] : null;
+        const col = childTrue === true ? '#0F7A53' : (childTrue === false ? '#BFA878' : '#8C6B28');
+        return `<line x1="${pos[u][0]}" y1="${pos[u][1]}" x2="${pos[v][0]}" y2="${pos[v][1]}" stroke="${col}" stroke-width="${childTrue === true ? 3.2 : 2.3}"/>`;
+      }).join('');
+
+      const nSvg = pt.nodes.map(([id, lbl]) => {
+        const [x,y] = pos[id];
+        const isOp = ['¬','∧','∨','→','↔'].includes(lbl);
+        const val = nv ? nv[String(id)] : null;
+        const badgeSvg = val !== null
+          ? `<circle cx="${isOp ? x + 22 : x + 48}" cy="${isOp ? y - 16 : y - 16}" r="11" fill="${val ? '#0F7A53' : '#780A18'}" stroke="#FFFDF6" stroke-width="1.8"/>
+             <text x="${isOp ? x + 22 : x + 48}" y="${isOp ? y - 12 : y - 12}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${val ? 'T' : 'F'}</text>`
+          : '';
+        if (isOp) {
+          const fc = val === true ? '#0F7A53' : (val === false ? '#A41126' : '#B91634');
+          const ec = val === true ? '#094A32' : '#780A18';
+          return `<circle cx="${x}" cy="${y}" r="22" fill="${fc}" stroke="${ec}" stroke-width="2.4"/>
+            <text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFDF7">${esc(lbl)}</text>${badgeSvg}`;
+        }
+        const fc = val === true ? '#EAF8F0' : '#FAF0D4';
+        const ec = val === true ? '#0F7A53' : '#B8860B';
+        return `<rect x="${x-54}" y="${y-18}" width="108" height="36" rx="9" fill="${fc}" stroke="${ec}" stroke-width="2.2"/>
+          <text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${val === true ? '#094A32' : '#3D2806'}">${esc(lbl)}</text>${badgeSvg}`;
+      }).join('');
+      return `<svg viewBox="0 0 640 ${maxY}" width="620" xmlns="http://www.w3.org/2000/svg">${eSvg}${nSvg}</svg>`;
+    }
+
+    function buildConvGraphSVG(cg) {
+      const pos = {
+        scholarship: [95, 118], fee: [245, 62], hostel: [465, 62],
+        deadline: [275, 204], exam: [460, 264], timetable: [615, 134], library: [635, 289]
+      };
+      const treeEdges = cg.bfs_tree_edges || cg.bfs_fee_tree_edges;
+      const spPath = cg.dynamic_shortest_path || cg.shortest_path;
+      const bfsRoot = cg.bfs_root || 'fee';
+      const fuSet = new Set(cg.active_followup_topics || []);
+
+      const treeSet = new Set(treeEdges.map(e => [...e].sort().join('|')));
+      const spSet = new Set();
+      for (let i = 0; i < spPath.length - 1; i++) {
+        spSet.add([spPath[i], spPath[i+1]].sort().join('|'));
+      }
+      const spNodes = new Set(spPath);
+      const eSvg = cg.edges.map(([u,v]) => {
+        const key = [u,v].sort().join('|');
+        const [x1,y1] = pos[u], [x2,y2] = pos[v];
+        if (spSet.has(key)) return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#C9183B" stroke-width="4.5"/>`;
+        if (treeSet.has(key)) return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#B8860B" stroke-width="3.2"/>`;
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#BFA878" stroke-width="2" stroke-dasharray="6,4"/>`;
+      }).join('');
+
+      const nSvg = Object.keys(pos).map(node => {
+        const [x,y] = pos[node];
+        const isRoot = node === bfsRoot;
+        const inSp = spNodes.has(node);
+        const isFu = fuSet.has(node);
+        const fc = isRoot ? '#D8F5E5' : (inSp ? '#FDE8EC' : '#F8EED8');
+        const ec = isRoot ? '#0F7A53' : (inSp ? '#C9183B' : '#A68D5B');
+        const sw = isRoot ? 3.2 : (inSp ? 2.5 : 2.0);
+        let topTag = '';
+        if (isRoot) {
+          topTag = `<rect x="${x-32}" y="${y-36}" width="64" height="15" rx="7" fill="#0F7A53"/>
+            <text x="${x}" y="${y-25}" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">BFS ROOT</text>`;
+        } else if (isFu) {
+          topTag = `<rect x="${x-36}" y="${y-36}" width="72" height="15" rx="7" fill="#B8860B"/>
+            <text x="${x}" y="${y-25}" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">★ FOLLOW-UP</text>`;
+        }
+        return `<rect x="${x-54}" y="${y-22}" width="108" height="44" rx="10" fill="${fc}" stroke="${ec}" stroke-width="${sw}"/>
+          <text x="${x}" y="${y-2}" text-anchor="middle" font-size="13" font-weight="700" fill="#24170B">${node}</text>
+          <text x="${x}" y="${y+14}" text-anchor="middle" font-size="10.5" fill="#5A4835">deg = ${cg.adj[node].length}</text>${topTag}`;
+      }).join('');
+      return `<svg viewBox="0 0 730 345" width="700" xmlns="http://www.w3.org/2000/svg">${eSvg}${nSvg}</svg>`;
+    }
+
+    function renderAnalyzer() {
+      const d = analyzerData;
+      const aq = d.active_query;
+      const selId = d.selected_rule.id;
+      const firedSet = new Set(aq ? aq.fired_rules : []);
+      const winnerId = aq ? aq.winner : null;
+      const isFallback = Boolean(aq && !aq.winner);
+
+      const ruleOptions = d.rules.map(r =>
+        `<option value="${esc(r.id)}" ${r.id === selId ? 'selected' : ''}>${esc(r.id)}: ${esc(r.formatted)}</option>`
+      ).join('');
+
+      // -------- MODULE 1 --------
+      const m1 = d.module1;
+      const tts = m1.truth_table_summary;
+      const ttHead = m1.truth_table_cols.map(c => `<th>${esc(c)}</th>`).join('') + '<th>Result</th>' + (aq ? '<th>Active Query Match</th>' : '');
+      const ttBody = m1.truth_table_rows.map(row => {
+        const matchesActive = Boolean(aq && m1.truth_table_cols.every(c => Boolean(row.assignment[c]) === Boolean(aq.assignment[c])));
+        const rowCls = matchesActive ? (row.result ? 'row-active-tt' : 'row-active-tt is-false') : '';
+        const matchCell = aq
+          ? `<td>${matchesActive ? (row.result ? '<span class="badge b-win">★ ACTIVE QUERY (TRUE)</span>' : '<span class="badge b-amber">★ ACTIVE QUERY (FALSE)</span>') : '<span class="muted">—</span>'}</td>`
+          : '';
+        return `<tr class="${rowCls}">` + m1.truth_table_cols.map(c => `<td>${row.assignment[c] ? 'T' : 'F'}</td>`).join('') +
+          `<td><strong>${row.result ? 'T' : 'F'}</strong></td>${matchCell}</tr>`;
+      }).join('');
+
+      const fallbackPanelHtml = isFallback ? `
+        <div class="banner banner-warn">
+          <strong>Fallback Condition Active — <code>¬(A₁ ∨ A₂ ∨ … ∨ A₁₂) = TRUE</code>:</strong><br/>
+          For <code>${esc(aq.question)}</code>, all 7 keywords evaluate to <code>False</code>, so every single rule <code>R1..R12</code> evaluates to <code>F</code> and the fallback reply fires.
+          Below is the full truth table for inspected rule <code>${esc(selId)}</code> with its active all-False row highlighted.
+        </div>` : '';
+
+      const lawsEntries = Object.entries(m1.logical_laws);
+      const lawsPassed = lawsEntries.filter(([, v]) => v).length;
+      const lawBadges = lawsEntries.map(([k, v]) =>
+        `<span class="badge b-pass" style="margin:3px;">${esc(k)}: ${v ? 'PASS' : 'FAIL'}</span>`
+      ).join('');
+
+      const rel = m1.selected_rule_relations;
+      const eqHtml = rel.equivalent_to.length ? rel.equivalent_to.map(id => `<span class="badge b-win">${esc(id)}</span>`).join(' ') : '<span class="muted">None (unique formula)</span>';
+      const contraHtml = rel.contradictory_with.length ? rel.contradictory_with.map(id => `<code>${esc(id)}</code>`).join(', ') : '<span class="muted">None</span>';
+      const ovHtml = rel.overlapping_with.length
+        ? rel.overlapping_with.map(o => `<code>${esc(o.id)} (${o.shared_models})</code>`).join(', ')
+        : '<span class="muted">None</span>';
+
+      const allContraHtml = m1.contradictory_rules.map(p => {
+        const hit = p[0] === selId || p[1] === selId;
+        return hit
+          ? `<span class="badge b-sel" style="margin:2px;">(${esc(p[0])}, ${esc(p[1])})</span>`
+          : `<code>(${esc(p[0])}, ${esc(p[1])})</code>`;
+      }).join(', ');
+
+      document.getElementById('mod-m1').innerHTML = `
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <h2 style="margin:0;">Module 1: Propositional Logic, Predicate Logic &amp; Proofs</h2>
+            <label><strong>Inspect Rule:</strong> <select class="rule-select" onchange="selectRule(this.value)">${ruleOptions}</select></label>
+          </div>
+          ${fallbackPanelHtml}
+          <h3 style="margin-top:16px;">Truth Table — ${esc(selId)} (${esc(d.selected_rule.name)}): <code>${esc(d.selected_rule.formatted)}</code></h3>
+          <p class="muted" style="margin-top:0;">
+            <strong>${tts.atom_count}</strong> atom${tts.atom_count === 1 ? '' : 's'} → <strong>2<sup>${tts.atom_count}</sup> = ${tts.row_count}</strong> rows
+            (<strong>${tts.true_rows}</strong> True, <strong>${tts.false_rows}</strong> False) &bull;
+            Scaled to all 2⁷ = ${tts.full_total} states (×${tts.scale_factor}): <strong>${tts.full_models} / ${tts.full_total}</strong> models &bull;
+            Classification: <span class="badge b-pass">${esc(m1.classification)}</span>
+          </p>
+          <div class="table-wrap"><table><thead><tr>${ttHead}</tr></thead><tbody>${ttBody}</tbody></table></div>
+        </div>
+        <div class="card">
+          <h2>Equivalence, Contradiction, Overlap &amp; Three Formal Proofs</h2>
+          <div class="code-box">
+            <strong>Live Rule Audit for ${esc(selId)} (<code>${esc(d.selected_rule.formatted)}</code>):</strong><br/>
+            &bull; <strong>Logically Equivalent Rules:</strong> ${eqHtml}<br/>
+            &bull; <strong>Mutually Exclusive (Contradictory) With (${rel.contradictory_with.length}):</strong> ${contraHtml}<br/>
+            &bull; <strong>Overlapping Rules &amp; Shared Models (${rel.overlapping_with.length}):</strong> ${ovHtml}
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi" style="--i:0"><div class="k-label">Redundant Pairs</div><div class="k-val">${m1.equivalent_rules.length}</div><div class="k-sub">${m1.equivalent_rules.map(p=>p.join(' ≡ ')).join(', ')}</div></div>
+            <div class="kpi" style="--i:1"><div class="k-label">Mutually Exclusive</div><div class="k-val">${m1.contradictory_rules.length}</div><div class="k-sub">${rel.contradictory_with.length} involve ${esc(selId)}</div></div>
+            <div class="kpi" style="--i:2"><div class="k-label">Overlapping Pairs</div><div class="k-val">${m1.overlapping_count}</div><div class="k-sub">${rel.overlapping_with.length} involve ${esc(selId)}</div></div>
+            <div class="kpi" style="--i:3"><div class="k-label">Logical Laws</div><div class="k-val">${lawsPassed} / ${lawsEntries.length}</div><div class="k-sub">All verified</div></div>
+          </div>
+          <div style="margin:8px 0 14px;">${lawBadges}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Theorem / Proof</th><th>Statement</th><th>Exhaustive Code Check</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Proof 1 (Cases)</strong></td><td>Total function: ∀v ∈ {T,F}⁷ ∃! reply</td><td><span class="badge b-pass">PASS (${m1.proofs.proof1_assignments}/${m1.proofs.proof1_assignments})</span></td></tr>
+                <tr><td><strong>Proof 2 (Structural Induction)</strong></td><td>Expression-tree eval == truth-table semantics</td><td><span class="badge b-pass">PASS (all ${d.rules.length} rules × ${m1.proofs.proof1_assignments} states)</span></td></tr>
+                <tr><td><strong>Proof 3 (Contradiction)</strong></td><td>Merged specificity order is acyclic (unique winner)</td><td><span class="badge b-pass">PASS (${m1.proofs.proof3_num_classes} classes, DAG=${m1.proofs.proof3_acyclic_after_merge})</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted"><strong>All mutually exclusive pairs (${esc(selId)} highlighted):</strong> ${allContraHtml}</p>
+        </div>
+      `;
+
+      // -------- MODULE 2 --------
+      const m2 = d.module2;
+      const vMeta = m2.venn_meta;
+      const vennRuleOpts = curId => d.rules.map(r =>
+        `<option value="${esc(r.id)}" ${r.id === curId ? 'selected' : ''}>${esc(r.id)}: ${esc(r.formatted)}</option>`
+      ).join('');
+      const activeKws = new Set(aq ? d.keywords.filter(k => aq.assignment[k]) : []);
+      const ruleAtoms = new Set(m1.truth_table_cols);
+
+      const synRows = Object.entries(m2.synonym_classes).map(([k, words]) => {
+        const isTrueKw = activeKws.has(k);
+        const inRule = ruleAtoms.has(k);
+        const cls = isTrueKw ? 'row-winner' : (inRule ? 'row-fired' : '');
+        const tag = isTrueKw
+          ? ' <span class="badge b-win">TRUE in v</span>'
+          : (inRule ? ` <span class="badge b-amber">in ${esc(selId)}</span>` : '');
+        return `<tr class="${cls}"><td><code>${esc(k)}</code>${tag}</td><td>${words.map(esc).join(', ')}</td><td>${words.length}</td></tr>`;
+      }).join('');
+
+      const liveOps = m2.live_set_ops;
+      const fmtSet = arr => arr.length ? '{' + arr.join(', ') + '}' : '∅';
+      const hasseBanner = isFallback
+        ? `<div class="banner banner-warn" style="margin-top:8px;"><strong>Fallback Active:</strong> 0 nodes fired in the specificity poset under <code>v</code>, so Fallback <code>¬(∨Aⱼ)</code> is returned.</div>`
+        : (aq ? `<div class="banner banner-info" style="margin-top:8px;"><strong>Live Poset Trace:</strong> ${esc(aq.reason_text)}</div>` : '');
+
+      document.getElementById('mod-m2').innerHTML = `
+        <div class="card">
+          <h2>Module 2: Hasse Diagram of Specificity Partial Order (${Object.keys(m2.merged_groups).length} Merged Classes)</h2>
+          <p class="muted">Before merge: antisymmetric = <code>${m2.raw_partial_order.antisymmetric}</code> (R1 ⇔ R12). After merging [R1, R12]: reflexive = <code>${m2.merged_partial_order.reflexive}</code>, antisymmetric = <code>${m2.merged_partial_order.antisymmetric}</code>, transitive = <code>${m2.merged_partial_order.transitive}</code> (${m2.hasse_edges.length} Hasse cover edges).</p>
+          ${hasseBanner}
+          <div class="svg-box">${buildHasseSVG(m2.hasse_edges, aq, selId)}</div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch" style="background:#D8F5E5;border-color:#0F7A53;"></span>Winning Rule (★)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#FEF0C3;border-color:#D97706;"></span>Fired (dominated/tied)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#FDE3EA;border-color:#C9183B;"></span>Inspected Rule (${esc(selId)})</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0F7A53;"></span>Active Implication Arrow (Aj ⇒ Ak)</span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>3-Set Venn Diagram (${esc(vMeta.rules[0].id)}, ${esc(vMeta.rules[1].id)}, ${esc(vMeta.rules[2].id)} over all 2⁷ = 128 Assignments)</h2>
+          <div class="inline-controls">
+            <label>Set A (Red): <select id="venn-sel-a" class="rule-select" onchange="updateVenn()">${vennRuleOpts(vMeta.rules[0].id)}</select></label>
+            <label>Set B (Green): <select id="venn-sel-b" class="rule-select" onchange="updateVenn()">${vennRuleOpts(vMeta.rules[1].id)}</select></label>
+            <label>Set C (Gold): <select id="venn-sel-c" class="rule-select" onchange="updateVenn()">${vennRuleOpts(vMeta.rules[2].id)}</select></label>
+          </div>
+          <div class="svg-box">${buildVennSVG(m2.venn3, vMeta)}</div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch" style="background:#EAF8F0;border-color:#0F7A53;"></span>★ v = Region containing the active query's truth assignment (${vMeta.active_region ? 'region ' + esc(vMeta.active_region) : 'none'})</span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Synonym Equivalence Relation (${m2.vocab_size} words → ${m2.synonym_partition_count} classes) &amp; Function Properties</h2>
+          <div class="two-col">
+            <div>
+              <p><strong>Equivalence Check:</strong> <span class="badge b-pass">Reflexive: ${m2.synonym_equivalence.reflexive}</span> <span class="badge b-pass">Symmetric: ${m2.synonym_equivalence.symmetric}</span> <span class="badge b-pass">Transitive: ${m2.synonym_equivalence.transitive}</span></p>
+              <div class="table-wrap"><table><thead><tr><th>Canonical Keyword</th><th>Equivalence Class Members</th><th>Size</th></tr></thead><tbody>${synRows}</tbody></table></div>
+            </div>
+            <div>
+              <h3>Function Analysis</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Function</th><th>Domain → Codomain</th><th>Injective?</th><th>Surjective?</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Synonym Map s: V → K</strong></td>
+                      <td>${m2.synonym_function.domain_size} → ${m2.synonym_function.codomain_size} (range ${m2.synonym_function.range_size})</td>
+                      <td>No (e.g. '${esc(m2.synonym_function.non_injective_witness[0])}' &amp; '${esc(m2.synonym_function.non_injective_witness[1])}')</td>
+                      <td><span class="badge b-pass">Yes (onto)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Chatbot f = resolve∘fire∘eval∘pre</strong></td>
+                      <td>${m2.chatbot_function.domain_size} → ${m2.chatbot_function.codomain_size} (range ${m2.chatbot_function.range_size})</td>
+                      <td>No (128 &gt; 13; Pigeonhole)</td>
+                      <td>No (unreached: <code>${m2.chatbot_function.unreached_codomain.join(', ')}</code>)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>Live Set Operations (A = ${esc(liveOps.set_a_label)}, B = ${esc(liveOps.set_b_label)}, U = K)</h3>
+              <div class="code-box">
+                <strong>A</strong> = ${esc(fmtSet(liveOps.set_a))} &nbsp;|&nbsp; <strong>B</strong> = ${esc(fmtSet(liveOps.set_b))}<br/>
+                A ∪ B = ${esc(fmtSet(liveOps.ops.union))}<br/>
+                A ∩ B = ${esc(fmtSet(liveOps.ops.intersection))}<br/>
+                A \\ B = ${esc(fmtSet(liveOps.ops.difference_a_minus_b))} &nbsp;|&nbsp; B \\ A = ${esc(fmtSet(liveOps.ops.difference_b_minus_a))} &nbsp;|&nbsp; A △ B = ${esc(fmtSet(liveOps.ops.symmetric_difference))}<br/>
+                K \\ A = ${esc(fmtSet(liveOps.ops.complement_a))}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // -------- MODULE 3 --------
+      const m3 = d.module3;
+      const cov = m3.coverage;
+      const selProb = m3.probability_table.find(r => r.id === selId) || m3.probability_table[0];
+      const probSpotlight = isFallback
+        ? `<div class="banner banner-warn"><strong>Active Query Probability Spotlight (Fallback):</strong> The assignment <code>v</code> is one of the <strong>${cov.fallback_count} / 128 (${(cov.fallback_probability*100).toFixed(2)}%)</strong> uncovered assignments where no rule fires. Uniform probability of this exact state: <code>P({v}) = 1/128 = 0.0078</code>.</div>`
+        : `<div class="banner banner-info"><strong>Active Spotlight — ${esc(selId)} (${esc(d.selected_rule.name)}):</strong> Fires on <strong>${selProb.models_enum}/128</strong> states (<code>P(fires) = ${selProb.p_fires.toFixed(4)}</code>), wins on <strong>${selProb.wins}/128</strong> states (<code>P(wins) = ${selProb.p_wins.toFixed(4)}</code>), analytical formula: <code>${esc(selProb.formula)}</code>.</div>`;
+
+      const pRows = m3.probability_table.map(r => {
+        const isWin = r.id === winnerId;
+        const isFired = firedSet.has(r.id);
+        const isSel = r.id === selId;
+        const cls = isWin ? 'row-winner' : (isFired ? 'row-fired' : (isSel ? 'row-selected' : ''));
+        const statusTags = [];
+        if (isWin) statusTags.push('<span class="badge b-win">WINNER</span>');
+        else if (isFired) statusTags.push('<span class="badge b-fire">Fired</span>');
+        if (isSel) statusTags.push('<span class="badge b-sel">INSPECTED</span>');
+        const statusCell = statusTags.length ? statusTags.join(' ') : '<span class="badge b-off">False</span>';
+        return `<tr class="${cls}"><td><strong>${esc(r.id)}</strong></td><td><code>${esc(r.condition)}</code></td><td>${r.models_enum}</td><td>${r.models_formula}</td><td><code>${esc(r.formula)}</code></td><td>${r.p_fires.toFixed(4)}</td><td>${r.wins}</td><td>${r.p_wins.toFixed(4)}</td><td>${statusCell}</td></tr>`;
+      }).join('');
+
+      const selCpRows = m3.selected_conditional_probabilities.map(c =>
+        `<tr class="row-selected"><td><strong>${esc(c.event)}</strong> <span class="badge b-sel">${esc(selId)}</span></td><td>${c.joint_models}</td><td>${c.given_models}</td><td>${c.joint_models}/${c.given_models}</td><td><strong>${c.probability.toFixed(4)}</strong></td></tr>`
+      ).join('');
+      const cpRows = m3.conditional_probabilities.map(c =>
+        `<tr><td><strong>${esc(c.event)}</strong></td><td>${c.joint_models}</td><td>${c.given_models}</td><td>${c.joint_models}/${c.given_models}</td><td><strong>${c.probability.toFixed(4)}</strong></td></tr>`
+      ).join('');
+
+      document.getElementById('mod-m3').innerHTML = `
+        <div class="card">
+          <h2>Module 3: Combinatorics, Inclusion–Exclusion &amp; Discrete Probability</h2>
+          <p class="muted">Uniform assumption: each of the 2⁷ = 128 truth assignments occurs with equal probability 1/128.</p>
+          ${probSpotlight}
+          <div class="kpi-grid">
+            <div class="kpi" style="--i:0"><div class="k-label">Total States (2⁷)</div><div class="k-val">${m3.combinatorics.total_assignments}</div></div>
+            <div class="kpi" style="--i:1"><div class="k-label">C(7, 2) Rules</div><div class="k-val">${m3.combinatorics.combinations_C_n_k['2']}</div><div class="k-sub">P(7,3) = ${m3.combinatorics.permutations_P_n_3}</div></div>
+            <div class="kpi" style="--i:2"><div class="k-label">Coverage (Enum == PIE)</div><div class="k-val">${cov.covered_enumeration} / 128</div><div class="k-sub">${(cov.coverage_probability*100).toFixed(2)}% covered</div></div>
+            <div class="kpi" style="--i:3"><div class="k-label">Fallback Assignments</div><div class="k-val">${cov.fallback_count} / 128</div><div class="k-sub" style="color:var(--amber);">${(cov.fallback_probability*100).toFixed(2)}% fallback</div></div>
+          </div>
+          <div class="code-box"><strong>Inclusion–Exclusion over Maximal Rules [${cov.maximal_rules_for_pie.join(', ')}]:</strong> Layer sums = ${JSON.stringify(cov.pie_layer_sums)} → exact covered union = <strong>${cov.covered_inclusion_exclusion}</strong> &nbsp;|&nbsp; P(12, 3) priority lists = ${m3.combinatorics.rule_priority_P_m_3}</div>
+          <h3>Two-Way Model Counting (Enumeration == Product Rule / PIE) &amp; Uniform Probabilities</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rule</th><th>Condition</th><th>Enum</th><th>Formula</th><th>Analytical Formula</th><th>P(fires)</th><th>Wins</th><th>P(wins)</th><th>Active Status</th></tr></thead>
+              <tbody>${pRows}</tbody>
+            </table>
+          </div>
+          <h3>Conditional Probabilities — Live for ${esc(selId)} &amp; Reference Benchmarks</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Event</th><th>|models(A ∧ B)|</th><th>|models(B)|</th><th>Fraction</th><th>Probability</th></tr></thead>
+              <tbody>${selCpRows}${cpRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // -------- MODULE 4 --------
+      const m4 = d.module4;
+      const pt = m4.parse_tree;
+      const dag = m4.rule_dag;
+      const cg = m4.conversation_graph;
+      const normDag = id => (id === 'R12' ? 'R1' : id);
+      const dagSel = normDag(selId);
+      const dagWin = winnerId ? normDag(winnerId) : null;
+      const dagFired = new Set([...firedSet].map(normDag));
+
+      const topicOptions = cur => Object.keys(cg.adj).sort().map(t =>
+        `<option value="${esc(t)}" ${t === cur ? 'selected' : ''}>${esc(t)}</option>`
+      ).join('');
+
+      const degRows = dag.nodes.map(u => {
+        const isWin = u === dagWin;
+        const isFired = dagFired.has(u);
+        const isSel = u === dagSel;
+        const cls = isWin ? 'row-winner' : (isFired ? 'row-fired' : (isSel ? 'row-selected' : ''));
+        const badge = isWin ? ' <span class="badge b-win">WINNER</span>' : (isSel ? ' <span class="badge b-sel">INSPECTED</span>' : (isFired ? ' <span class="badge b-fire">Fired</span>' : ''));
+        return `<tr class="${cls}"><td><strong>${esc(u)}</strong>${badge}</td><td>${dag.in_degree[u]}</td><td>${dag.out_degree[u]}</td><td>${dag.adj_list[u].length ? dag.adj_list[u].join(', ') : '—'}</td></tr>`;
+      }).join('');
+
+      const matHead = '<th>From \\ To</th>' + dag.nodes.map(u => `<th>${esc(u)}</th>`).join('');
+      const matBody = dag.nodes.map((u, i) => {
+        const isRowHi = u === dagWin || u === dagSel || dagFired.has(u);
+        const rowCls = u === dagWin ? 'row-winner' : (u === dagSel ? 'row-selected' : (dagFired.has(u) ? 'row-fired' : ''));
+        return `<tr class="${rowCls}"><td><strong>${esc(u)}</strong></td>` + dag.adj_matrix[i].map((v, j) => {
+          const targetNode = dag.nodes[j];
+          const activeCell = v && dagFired.has(u) && dagFired.has(targetNode);
+          const style = activeCell
+            ? 'text-align:center;background:#0F7A53;font-weight:800;color:#FFFFFF;'
+            : (v ? (isRowHi ? 'text-align:center;background:#C9183B;font-weight:800;color:#FFFFFF;' : 'text-align:center;background:#FDE8EC;font-weight:700;color:#A41126;') : 'text-align:center;');
+          return `<td style="${style}">${v}</td>`;
+        }).join('') + '</tr>';
+      }).join('');
+
+      const rootEvalVal = pt.node_values ? pt.node_values['0'] : null;
+      const ptEvalBadge = rootEvalVal !== null
+        ? (rootEvalVal ? '<span class="badge b-win">Evaluates to TRUE under v</span>' : '<span class="badge b-amber">Evaluates to FALSE under v</span>')
+        : '';
+
+      document.getElementById('mod-m4').innerHTML = `
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <h2 style="margin:0;">Module 4: Expression Parse Tree &amp; Conversation Graph (BFS / DFS)</h2>
+            <label><strong>Inspect Parse Tree:</strong> <select class="rule-select" onchange="selectRule(this.value)">${ruleOptions}</select></label>
+          </div>
+          <div class="two-col" style="margin-top:14px;">
+            <div>
+              <h3>Parse Tree for ${esc(pt.rule_id)}: <code>${esc(pt.formatted)}</code> (|V|=${pt.nodes.length}, |E|=${pt.edges.length}) ${ptEvalBadge}</h3>
+              <div class="svg-box">${buildParseTreeSVG(pt)}</div>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch" style="background:#0F7A53;"></span>Sub-expression = T under active query v</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#780A18;"></span>Sub-expression = F under active query v</span>
+              </div>
+              <div class="code-box">
+                <strong>Pre-order  (Root, L, R):</strong> ${esc(pt.preorder.join('  '))}<br/>
+                <strong>In-order   (L, Root, R):</strong> ${esc(pt.inorder.join('  '))}<br/>
+                <strong>Post-order (L, R, Root):</strong> ${esc(pt.postorder.join('  '))} &nbsp;← stack evaluator
+              </div>
+            </div>
+            <div>
+              <h3>Conversation Graph (Connected = ${cg.connectivity.is_connected}, Isolated = ${cg.connectivity.isolated_nodes.length})</h3>
+              <div class="inline-controls">
+                <label>BFS/DFS Root: <select id="conv-bfs-root" class="rule-select" onchange="updateConvGraph()">${topicOptions(cg.bfs_root)}</select></label>
+                <label>Path From: <select id="conv-sp-from" class="rule-select" onchange="updateConvGraph()">${topicOptions(cg.sp_from)}</select></label>
+                <label>To: <select id="conv-sp-to" class="rule-select" onchange="updateConvGraph()">${topicOptions(cg.sp_to)}</select></label>
+              </div>
+              <div class="svg-box">${buildConvGraphSVG(cg)}</div>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch" style="background:#C9183B;"></span>Shortest Path</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#B8860B;"></span>BFS Spanning Tree (${cg.bfs_tree_edges.length} edges)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#D8F5E5;border-color:#0F7A53;"></span>BFS Root (${esc(cg.bfs_root)})</span>
+              </div>
+              <div class="code-box">
+                <strong>BFS(${esc(cg.bfs_root)}):</strong> ${cg.bfs_order.join(' → ')} (spanning tree: ${cg.bfs_tree_edges.length} edges = |V|-1)<br/>
+                <strong>DFS(${esc(cg.bfs_root)}):</strong> ${cg.dfs_order.join(' → ')}<br/>
+                <strong style="color:var(--ruby-vivid);">Shortest Path (${esc(cg.sp_from)} → ${esc(cg.sp_to)}):</strong> ${cg.dynamic_shortest_path.join(' → ')} (${cg.dynamic_shortest_path.length - 1} edges)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Rule-Dependency DAG (Acyclic = ${dag.is_dag}, |V| = ${dag.nodes.length}, |E| = ${dag.edges.length})</h2>
+          <div class="two-col">
+            <div class="table-wrap">
+              <table><thead><tr><th>Rule Class</th><th>In-Deg d⁻</th><th>Out-Deg d⁺</th><th>Adjacency List (Aj ⇒ Ak)</th></tr></thead><tbody>${degRows}</tbody></table>
+            </div>
+            <div class="table-wrap">
+              <table class="matrix-table"><thead><tr>${matHead}</tr></thead><tbody>${matBody}</tbody></table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Run default demo query shortly after the opening stagger begins so results glide smoothly into view.
+    window.addEventListener('DOMContentLoaded', () => {
+      syncSampleButtons();
+      setTimeout(() => submitQuestion(), 420);
+      setTimeout(() => document.body.classList.add('intro-done'), 1800);
+    });
+  </script>
+</body>
+</html>
